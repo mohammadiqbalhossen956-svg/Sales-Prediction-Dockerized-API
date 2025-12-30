@@ -1,0 +1,17 @@
+# পাইথন বেস ইমেজ
+FROM python:3.9-slim
+
+# ফোল্ডার তৈরি
+WORKDIR /app
+
+# বর্তমান ফোল্ডারের সব ফাইল কপি করা
+COPY . /app
+
+# লাইব্রেরি ইনস্টল
+RUN pip install flask numpy
+
+# পোর্ট নাম্বার
+EXPOSE 5000
+
+# রান করার কমান্ড
+CMD ["python", "app.py"]
